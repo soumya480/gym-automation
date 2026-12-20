@@ -1,0 +1,26 @@
+# Optional Render Blueprint. You can also create the service by hand (see DEPLOY.md).
+services:
+  - type: web
+    name: gymhub-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: TZ
+        value: Asia/Kolkata
+      - key: TRUST_PROXY
+        value: 2
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GYM_NAME
+        value: My Gym
